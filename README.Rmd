@@ -1,0 +1,69 @@
+---
+output: github_document
+---
+
+<!-- README.md is generated from README.Rmd. Please edit that file -->
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  fig.path = "man/figures/README-",
+  out.width = "100%"
+)
+```
+
+# StoryEDA
+The goal of storyEDA is to make exploratory data analysis simple. It automates repetitive tasks like summary statistics, plots, and variable type conversions, so statisticians and data scientists can focus on the questions that truly matter.
+
+## Features
+- Generate summary statistics and plots for numeric and categorical variables in one line of code.
+- Convert variable types with var_types() to better reflect your data.
+- Visualize relationships between a response variable and explanatory variables.
+- Customize plots with optional color palettes, including fun Taylor Swift-inspired palettes.
+
+## Installation
+
+You can install the development version of storyEDA with:
+
+Using devtools:
+
+-- devtools::install_github("STAT-624-at-BYU/annafell")
+
+Using pak:
+
+-- pak::pak("STAT-624-at-BYU/annafell")
+
+
+## Example
+
+Here are some common examples of how to use storyEDA.
+
+```{r example1}
+## You are starting a project and want to get an overview of the data.
+## We will use the Palmer Penguins dataset as an example.
+library(storyEDA)
+library(palmerpenguins)
+
+#With one line of code you can get plots and summary statistics for each variable.
+#the argument plots = False will exclude the plots and just give summary statistics.
+eda_summary(penguins)
+
+```
+
+```{r example2}
+#You'll notice above that it seems year is being treated as a numeric variable when it may be better represented as a factor. This allows you to easily view and switch variable types. 
+new_data <- var_types(penguins, convert = list(year = "factor"))
+```
+
+```{r example3}
+#If you have a response variable for your analysis, you can also get plots for the relationships between the response and explanatory variables. We will use the new data and an optional Taylor Swift inspired color palette. 
+
+storyEDA::eda_summary(new_data, response = "sex", color = "lover")
+
+```
+
+
+## Contributing
+
+Contributions are welcome! Please open an issue or submit a pull request.

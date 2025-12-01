@@ -1,0 +1,19 @@
+Package: storyEDA
+Title: Simplify Exploratory Data Analysis in R
+Version: 0.0.0.9000
+Authors@R: 
+    person("Anna", "Fellars", email = "annafell@byu.edu", role = c("aut", "cre"))
+Description: Provides tools for quick exploratory data analysis (EDA), including summary statistics, plots, variable type conversions, and relationship visualizations. The package aims to automate repetitive EDA tasks so users can focus on interpreting their data.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.3
+Depends: R (>= 4.0.0)
+Suggests: 
+    testthat (>= 3.0.0),
+    palmerpenguins,
+    knitr,
+    rmarkdown
+Config/testthat/edition: 3
+URL: https://github.com/STAT-624-at-BYU/annafell
+BugReports: https://github.com/STAT-624-at-BYU/annafell/issues
