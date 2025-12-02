@@ -14,13 +14,15 @@ knitr::opts_chunk$set(
 ```
 
 # StoryEDA
+
 The goal of storyEDA is to make exploratory data analysis simple. It automates repetitive tasks like summary statistics, plots, and variable type conversions, so statisticians and data scientists can focus on the questions that truly matter.
 
 ## Features
-- Generate summary statistics and plots for numeric and categorical variables in one line of code.
-- Convert variable types with var_types() to better reflect your data.
-- Visualize relationships between a response variable and explanatory variables.
-- Customize plots with optional color palettes, including fun Taylor Swift-inspired palettes.
+
+-   Generate summary statistics and plots for numeric and categorical variables in one line of code.
+-   Convert variable types with var_types() to better reflect your data.
+-   Visualize relationships between a response variable and explanatory variables.
+-   Customize plots with optional color palettes, including fun Taylor Swift-inspired palettes.
 
 ## Installation
 
@@ -28,12 +30,11 @@ You can install the development version of storyEDA with:
 
 Using devtools:
 
--- devtools::install_github("STAT-624-at-BYU/annafell")
+-- devtools::install_github("annafellars/storyEDA")
 
 Using pak:
 
--- pak::pak("STAT-624-at-BYU/annafell")
-
+-- pak::pak("annafellars/storyEDA")
 
 ## Example
 
@@ -52,7 +53,7 @@ eda_summary(penguins)
 ```
 
 ```{r example2}
-#You'll notice above that it seems year is being treated as a numeric variable when it may be better represented as a factor. This allows you to easily view and switch variable types. 
+#You will notice above that it seems year is being treated as a numeric variable when it may be better represented as a factor. This allows you to easily view and switch variable types. 
 new_data <- var_types(penguins, convert = list(year = "factor"))
 ```
 
@@ -62,7 +63,6 @@ new_data <- var_types(penguins, convert = list(year = "factor"))
 storyEDA::eda_summary(new_data, response = "sex", color = "lover")
 
 ```
-
 
 ## Contributing
 

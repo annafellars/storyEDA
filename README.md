@@ -24,11 +24,11 @@ You can install the development version of storyEDA with:
 
 Using devtools:
 
-– devtools::install_github(“STAT-624-at-BYU/annafell”)
+– devtools::install_github(“annafellars/storyEDA”)
 
 Using pak:
 
-– pak::pak(“STAT-624-at-BYU/annafell”)
+– pak::pak(“annafellars/storyEDA”)
 
 ## Example
 
@@ -75,7 +75,7 @@ eda_summary(penguins)
     #>    165    168     11
 
 ``` r
-#You'll notice above that it seems year is being treated as a numeric variable when it may be better represented as a factor. This allows you to easily view and switch variable types. 
+#You will notice above that it seems year is being treated as a numeric variable when it may be better represented as a factor. This allows you to easily view and switch variable types. 
 new_data <- var_types(penguins, convert = list(year = "factor"))
 #>            Variable    Type
 #> 1           species  factor
