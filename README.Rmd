@@ -38,31 +38,28 @@ Using pak:
 
 ## Example
 
-Here are some common examples of how to use storyEDA.
+Here are some common examples of how to use storyEDA. We will use the Palmer Penguins dataset as an example. With one line of code you can get plots and summary statistics for each variable. The argument plots = False will exclude the plots and just give summary statistics.
 
 ```{r example1}
-## You are starting a project and want to get an overview of the data.
-## We will use the Palmer Penguins dataset as an example.
 library(storyEDA)
 library(palmerpenguins)
 
-#With one line of code you can get plots and summary statistics for each variable.
-#the argument plots = False will exclude the plots and just give summary statistics.
 eda_summary(penguins)
 
 ```
 
+You will notice above that it seems year is being treated as a numeric variable when it may be better represented as a factor. This allows you to easily view and switch variable types. 
 ```{r example2}
-#You will notice above that it seems year is being treated as a numeric variable when it may be better represented as a factor. This allows you to easily view and switch variable types. 
 new_data <- var_types(penguins, convert = list(year = "factor"))
 ```
 
+If you have a response variable for your analysis, you can also get plots for the relationships between the response and explanatory variables. We will use the new data and an optional Taylor Swift inspired color palette.
 ```{r example3}
-#If you have a response variable for your analysis, you can also get plots for the relationships between the response and explanatory variables. We will use the new data and an optional Taylor Swift inspired color palette. 
-
-storyEDA::eda_summary(new_data, response = "sex", color = "lover")
+ storyEDA::eda_summary(new_data, response = "sex", color = "lover")
 
 ```
+
+The color palette options for those interested are debut, fearless, speaknow, redTS, reputation, 1989, lover, folklore, evermore, midnights, TTPD, and TLOASG.
 
 ## Contributing
 

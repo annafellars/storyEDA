@@ -1,14 +1,9 @@
-
-
-
-
-
 # Taylor Swift color options for fun :)
 ts_palettes <- list(
   debut = c("#34f3ff", "#00a3ad", "#6aebb4", "#97e9c1", "#c6e597"),
   fearless = c("#593c02", "#7f6000", "#ba9d45", "#ffe599", "#fff2cc"),
   speaknow = c("#4a2764","#632e6d", "#923c81", "#db7ca5", "#e2b7ce"),
-  red = c("#bca38d", "#9e7c60", "#954d25", "#951e1a", "#48462f"),
+  redTS = c("#bca38d", "#9e7c60", "#954d25", "#951e1a", "#48462f"),
   reputation = c("#000000", "#222222", "#404040", "#727272","#eeeeee"),
   `1989`     = c("#dad5c9", "#cbcfd2", "#b5c7d6", "#88afcd", "#6fa8dc"),
   lover      = c("#fff0c0", "#FF6FAF", "#FFC8E6", "#c7b6e2", "#fdd2c5"),
@@ -168,7 +163,4 @@ rownames(numeric_summary) <- numeric_cols
     Factors = factor_summary
   ))
 }
-
-
-
 

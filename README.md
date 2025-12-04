@@ -32,11 +32,12 @@ Using pak:
 
 ## Example
 
-Here are some common examples of how to use storyEDA.
+Here are some common examples of how to use storyEDA. We will use the
+Palmer Penguins dataset as an example. With one line of code you can get
+plots and summary statistics for each variable. The argument plots =
+False will exclude the plots and just give summary statistics.
 
 ``` r
-## You are starting a project and want to get an overview of the data.
-## We will use the Palmer Penguins dataset as an example.
 library(storyEDA)
 library(palmerpenguins)
 #> Warning: package 'palmerpenguins' was built under R version 4.5.2
@@ -46,8 +47,6 @@ library(palmerpenguins)
 #> 
 #>     penguins, penguins_raw
 
-#With one line of code you can get plots and summary statistics for each variable.
-#the argument plots = False will exclude the plots and just give summary statistics.
 eda_summary(penguins)
 ```
 
@@ -74,8 +73,11 @@ eda_summary(penguins)
     #> female   male   NA's 
     #>    165    168     11
 
+You will notice above that it seems year is being treated as a numeric
+variable when it may be better represented as a factor. This allows you
+to easily view and switch variable types.
+
 ``` r
-#You will notice above that it seems year is being treated as a numeric variable when it may be better represented as a factor. This allows you to easily view and switch variable types. 
 new_data <- var_types(penguins, convert = list(year = "factor"))
 #>            Variable    Type
 #> 1           species  factor
@@ -89,10 +91,13 @@ new_data <- var_types(penguins, convert = list(year = "factor"))
 #> Converted year -> factor
 ```
 
-``` r
-#If you have a response variable for your analysis, you can also get plots for the relationships between the response and explanatory variables. We will use the new data and an optional Taylor Swift inspired color palette. 
+If you have a response variable for your analysis, you can also get
+plots for the relationships between the response and explanatory
+variables. We will use the new data and an optional Taylor Swift
+inspired color palette.
 
-storyEDA::eda_summary(new_data, response = "sex", color = "lover")
+``` r
+ storyEDA::eda_summary(new_data, response = "sex", color = "lover")
 ```
 
 <img src="man/figures/README-example3-1.png" width="100%" /><img src="man/figures/README-example3-2.png" width="100%" /><img src="man/figures/README-example3-3.png" width="100%" /><img src="man/figures/README-example3-4.png" width="100%" />
@@ -120,6 +125,10 @@ storyEDA::eda_summary(new_data, response = "sex", color = "lover")
     #> $Factors$year
     #> 2007 2008 2009 
     #>  110  114  120
+
+The color palette options for those interested are debut, fearless,
+speaknow, redTS, reputation, 1989, lover, folklore, evermore, midnights,
+TTPD, and TLOASG.
 
 ## Contributing
 
